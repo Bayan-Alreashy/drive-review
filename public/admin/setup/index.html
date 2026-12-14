@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-i18n="setup.docTitle">Setup</title>
+  <script src="/js/lang-boot.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/setup/setup.js"></script>
+</head>
+<body>
+<!-- Every text comes from /js/lang/*.js (data-i18n, see /js/i18n-dom.js). -->
+<main>
+  <header class="top">
+    <h1 data-i18n="setup.title"></h1>
+    <nav class="top__links"><span id="lang-switch"></span></nav>
+  </header>
+  <ol class="steps" id="steps" data-i18n-attr="aria-label:setup.stepsLabel">
+    <li data-step="code" data-i18n="setup.s1"></li>
+    <li data-step="oauth" data-i18n="setup.s2"></li>
+    <li data-step="host" data-i18n="setup.s3"></li>
+    <li data-step="sa" data-i18n="setup.s4"></li>
+    <li data-step="company" data-i18n="setup.s5"></li>
+  </ol>
+
+  <p id="loading" class="loading" role="status" data-i18n="common.loading"></p>
+  <div id="load-error" class="msg error" role="alert" hidden></div>
+
+  <!-- 1. Setup code -->
+  <section class="card" id="step-code" hidden>
+    <h2 data-i18n="setup.codeTitle"></h2>
+    <p data-i18n="setup.codeText"></p>
+    <form id="form-code">
+      <label for="code" data-i18n="setup.codeLabel"></label>
+      <input id="code" type="password" class="ltr" autocomplete="off" required maxlength="200">
+      <div class="row"><button class="primary" type="submit" data-i18n="setup.verify"></button></div>
+      <div class="msg" id="msg-code"></div>
+    </form>
+  </section>
+
+  <!-- 2. OAuth credentials -->
+  <section class="card" id="step-oauth" hidden>
+    <h2 data-i18n="setup.oauthTitle"></h2>
+    <p data-i18n="setup.oauthText"><bdi data-slot="client">OAuth Client</bdi></p>
+    <ol class="howto">
+      <li data-i18n="setup.oauth1"><a data-slot="link" data-i18n="setup.oauth1Link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer"></a></li>
+      <li data-i18n="setup.oauth2"><bdi data-slot="screen">OAuth consent screen</bdi><span class="ltr" data-slot="branding">Branding</span><span class="ltr" data-slot="publish">Publish app</span></li>
+      <li data-i18n="setup.oauth3"><bdi data-slot="create">Create credentials</bdi><bdi data-slot="clientId">OAuth client ID</bdi><bdi data-slot="web">Web application</bdi></li>
+      <li data-i18n="setup.oauth4"><bdi data-slot="uris">Authorized redirect URIs</bdi></li>
+    </ol>
+    <div id="redirect-uri"></div>
+    <ol class="howto" start="5">
+      <li data-i18n="setup.oauth5"></li>
+    </ol>
+    <!-- Either: the file from "Download JSON" (read in this browser; only the two values are sent) -->
+    <h3 data-i18n="setup.jsonTitle"></h3>
+    <p class="muted" data-i18n="setup.jsonText"><bdi data-slot="download">Download JSON</bdi></p>
+    <div class="row"><button class="primary" type="button" id="oauth-json-btn" data-i18n="setup.jsonUpload"></button></div>
+    <input id="oauth-json-file" type="file" accept=".json,application/json" class="sr-only" tabindex="-1" aria-hidden="true">
+    <div class="msg" id="msg-json"></div>
+    <!-- Or: paste the two values -->
+    <h3 data-i18n="setup.orPaste"></h3>
+    <form id="form-oauth">
+      <label for="client-id">Client ID</label>
+      <input id="client-id" type="text" class="ltr" autocomplete="off" spellcheck="false" required maxlength="200">
+      <label for="client-secret">Client Secret</label>
+      <input id="client-secret" type="password" class="ltr" autocomplete="off" required maxlength="200" aria-describedby="secret-warn">
+      <p class="muted" id="secret-warn" role="status" hidden><span data-i18n="setup.secretWarn"><bdi dir="ltr" data-slot="prefix">GOCSPX-</bdi></span></p>
+      <div class="row"><button type="submit" data-i18n="common.save"></button></div>
+      <div class="msg" id="msg-oauth"></div>
+    </form>
+  </section>
+
+  <!-- 3. Sign in (first sign-in becomes host) -->
+  <section class="card" id="step-host" hidden>
+    <h2 data-i18n="setup.hostTitle"></h2>
+    <p id="host-text" data-i18n="setup.hostText"></p>
+    <div class="row"><a class="btn primary" id="login-link" href="/auth/login?return_to=/admin/setup/" data-i18n="setup.hostLogin"></a></div>
+    <p class="muted" id="host-note"></p>
+  </section>
+
+  <!-- 4. Service account -->
+  <section class="card" id="step-sa" hidden>
+    <h2 data-i18n="setup.saTitle"></h2>
+    <p data-i18n="setup.saText"></p>
+    <ol class="howto">
+      <li data-i18n="setup.sa1"><bdi data-slot="api">Google Drive API</bdi></li>
+      <li data-i18n="setup.sa2"><bdi data-slot="iam" data-i18n="setup.sa2Path"></bdi></li>
+      <li data-i18n="setup.sa3"><bdi data-slot="keys">Keys</bdi><bdi data-slot="add">Add key</bdi><bdi data-slot="create">Create new key</bdi></li>
+      <li data-i18n="setup.sa4"></li>
+    </ol>
+    <form id="form-sa">
+      <label for="sa-file" data-i18n="setup.saFile"></label>
+      <input id="sa-file" type="file" accept=".json,application/json" required>
+      <div class="row"><button class="primary" type="submit" data-i18n="admin.saUpload"></button></div>
+      <div class="msg" id="msg-sa"></div>
+    </form>
+    <div id="sa-done" hidden>
+      <h2 data-i18n="setup.saDone"></h2>
+      <div id="sa-email"></div>
+      <div id="sa-help"></div>
+      <h3 data-i18n="setup.folderTitle"></h3>
+      <p class="muted" data-i18n="setup.folderText"></p>
+      <form id="form-folder">
+        <label for="main-folder" data-i18n="setup.folderLabel"></label>
+        <input id="main-folder" type="text" inputmode="url" class="ltr" required autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://drive.google.com/drive/folders/…">
+        <div class="row">
+          <button class="primary" type="submit" data-i18n="setup.folderSave"></button>
+          <button type="button" id="sa-next" data-i18n="setup.skip"></button>
+        </div>
+        <div class="msg" id="msg-folder"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Company name -->
+  <section class="card" id="step-company" hidden>
+    <h2 data-i18n="setup.companyTitle"></h2>
+    <p data-i18n="setup.companyText"></p>
+    <form id="form-company">
+      <label for="company" data-i18n="admin.company"></label>
+      <input id="company" type="text" maxlength="80" autocomplete="organization">
+      <div class="row"><button class="primary" type="submit" data-i18n="setup.finish"></button></div>
+      <div class="msg" id="msg-company"></div>
+    </form>
+  </section>
+
+  <!-- Done -->
+  <section class="card" id="step-done" hidden>
+    <h2 data-i18n="setup.doneTitle"></h2>
+    <p data-i18n="setup.doneText"></p>
+    <div id="done-email"></div>
+    <div class="row">
+      <a class="btn primary" href="/" data-i18n="setup.openTool"></a>
+      <a class="btn" href="/admin/" data-i18n="header.settings"></a>
+    </div>
+  </section>
+
+  <!-- Signed in, but not the host -->
+  <section class="card" id="step-not-host" hidden>
+    <h2 data-i18n="setup.notHostTitle"></h2>
+    <p id="not-host-text" data-i18n="setup.notHostText"></p>
+    <div class="row">
+      <a class="btn primary" href="/auth/login?return_to=/admin/setup/" data-i18n="setup.otherAccount"></a>
+      <a class="btn" href="/" data-i18n="header.home"></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

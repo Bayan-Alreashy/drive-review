@@ -1,0 +1,37 @@
+:root {
+  font-family: var(--font);
+  line-height: 1.8;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+html { overflow-x: clip; }
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+h1 {
+  font-size: 21px;
+  line-height: 30px;
+  font-weight: 700;
+  margin: 0 calc(50% - 50vw) 1.5rem;
+  padding: 2rem calc(50vw - 50% + 1rem) 1.5rem;
+  background: var(--top);
+  border-radius: 0 0 var(--r-top) var(--r-top);
+}
+h2 {
+  font-size: 18px;
+  line-height: 28px;
+  margin-top: 2rem;
+}
+p, li { color: var(--t2); }
+a {
+  color: var(--tertiary);
+  font-weight: 600;
+}
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }

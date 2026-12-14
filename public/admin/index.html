@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-i18n="header.settings">Settings</title>
+  <script src="/js/lang-boot.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+<!-- Every text comes from /js/lang/*.js (data-i18n, see /js/i18n-dom.js). -->
+<main>
+  <header class="top">
+    <h1 data-i18n="header.settings"></h1>
+    <nav class="top__links">
+      <a class="btn" href="/links" data-i18n="header.links"></a>
+      <a class="btn" href="/" data-i18n="header.home"></a>
+      <span id="lang-switch"></span>
+    </nav>
+  </header>
+
+  <p id="loading" class="loading" role="status" data-i18n="common.loading"></p>
+  <div id="load-error" class="msg error" role="alert" hidden></div>
+  <div id="setup-banner" class="card" hidden>
+    <p data-i18n="admin.setupIncomplete"></p>
+    <a class="btn primary" href="/admin/setup/" data-i18n="admin.finishSetup"></a>
+  </div>
+
+  <div id="panel" hidden>
+    <section class="card" aria-labelledby="h-company">
+      <h2 id="h-company" data-i18n="admin.company"></h2>
+      <form id="form-company">
+        <label for="company" data-i18n="admin.companyLabel"></label>
+        <div class="row">
+          <input id="company" type="text" required maxlength="80" autocomplete="organization">
+          <button class="primary" type="submit" data-i18n="common.save"></button>
+        </div>
+        <div class="msg" id="msg-company"></div>
+      </form>
+      <label class="switch"><input type="checkbox" id="show-company"> <span data-i18n="admin.showCompany"></span></label>
+      <div class="msg" id="msg-show-company"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-lang">
+      <h2 id="h-lang" data-i18n="admin.lang"></h2>
+      <p class="muted" data-i18n="admin.langHint"></p>
+      <label for="default-lang" data-i18n="admin.langLabel"></label>
+      <select id="default-lang">
+        <option value="ar" lang="ar">العربية</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <div class="msg" id="msg-lang"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-sa">
+      <h2 id="h-sa" data-i18n="share.label"></h2>
+      <div id="sa-email"></div>
+      <div id="sa-help"></div>
+      <form id="form-sa">
+        <label for="sa-file" data-i18n="admin.saReplace"></label>
+        <input id="sa-file" type="file" accept=".json,application/json" required>
+        <div class="row"><button type="submit" data-i18n="admin.saUpload"></button></div>
+        <div class="msg" id="msg-sa"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-oauth">
+      <h2 id="h-oauth" data-i18n="admin.oauth"></h2>
+      <p class="muted" id="oauth-state"></p>
+      <p class="muted" data-i18n="admin.redirect"></p>
+      <div id="redirect-uri"></div>
+      <form id="form-oauth">
+        <label for="client-id" data-i18n="admin.clientId"></label>
+        <input id="client-id" type="text" class="ltr" autocomplete="off" spellcheck="false" required maxlength="200">
+        <label for="client-secret" data-i18n="admin.clientSecret"></label>
+        <input id="client-secret" type="password" class="ltr" autocomplete="off" required maxlength="200">
+        <div class="row"><button type="submit" data-i18n="common.save"></button></div>
+        <p class="muted" data-i18n="admin.oauthWarn"></p>
+        <div class="msg" id="msg-oauth"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-gmail">
+      <h2 id="h-gmail" data-i18n="admin.gmail"></h2>
+      <p class="muted" data-i18n="admin.gmailIntro"></p>
+      <div id="gmail-state" role="status"></div>
+      <div class="row">
+        <a class="btn primary" id="gmail-connect" href="/auth/gmail/connect" data-i18n="admin.gmailConnect"></a>
+        <button class="danger" type="button" id="gmail-disconnect" hidden data-i18n="admin.gmailDisconnect"></button>
+      </div>
+      <div class="msg" id="msg-gmail"></div>
+      <details class="help">
+        <summary data-i18n="admin.gmailBefore"></summary>
+        <ul>
+          <li data-i18n="admin.gmailTip1"></li>
+          <li data-i18n="admin.gmailTip2"><span class="ltr" data-slot="status">In production</span></li>
+          <li data-i18n="admin.gmailTip3"><span class="ltr" data-slot="uris">Authorized redirect URIs</span></li>
+        </ul>
+        <div id="gmail-redirect"></div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="h-editors">
+      <h2 id="h-editors" data-i18n="admin.editors"></h2>
+      <p class="muted" data-i18n="admin.editorsIntro"></p>
+      <ul class="list" id="editors"></ul>
+      <form id="form-editor">
+        <label for="editor-email" data-i18n="admin.addEditor"></label>
+        <div class="row">
+          <input id="editor-email" type="email" class="ltr" autocomplete="off" required maxlength="254" placeholder="name@example.com">
+          <button class="primary" type="submit" data-i18n="admin.add"></button>
+        </div>
+        <div class="msg" id="msg-editors"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-trusted">
+      <h2 id="h-trusted" data-i18n="admin.trusted"></h2>
+      <p class="muted" data-i18n="admin.trustedIntro"></p>
+      <ul class="list" id="trusted"></ul>
+      <form id="form-trusted">
+        <label for="trusted-folder" data-i18n="admin.trustedAdd"></label>
+        <div class="row">
+          <input id="trusted-folder" type="text" inputmode="url" class="ltr" required autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://drive.google.com/drive/folders/…">
+          <button class="primary" type="submit" data-i18n="admin.add"></button>
+        </div>
+        <div class="msg" id="msg-trusted"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-open-drive">
+      <h2 id="h-open-drive" data-i18n="admin.openDrive"></h2>
+      <p class="muted" data-i18n="admin.openDriveHint"></p>
+      <div class="row"><a class="btn" id="bookmarklet" href="/" draggable="true" data-i18n="admin.bookmarklet"></a></div>
+      <p class="muted" data-i18n="admin.openDriveShare"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-visibility">
+      <h2 id="h-visibility" data-i18n="admin.visibility"></h2>
+      <fieldset class="choices" id="visibility">
+        <legend class="sr-only" data-i18n="admin.visibility"></legend>
+        <label class="choice">
+          <input type="radio" name="visibility" value="editors">
+          <span><strong data-i18n="admin.visEditors"></strong><span class="muted" data-i18n="admin.visEditorsHint"></span></span>
+        </label>
+        <details class="help" id="vis-advanced">
+          <summary data-i18n="admin.visAdvanced"></summary>
+          <label class="choice">
+            <input type="radio" name="visibility" value="folder">
+            <span><strong data-i18n="admin.visFolder"></strong><span class="muted" data-i18n="admin.visFolderHint"></span></span>
+          </label>
+        </details>
+      </fieldset>
+      <p class="muted" data-i18n="admin.visNote"></p>
+      <div class="msg" id="msg-visibility"></div>
+
+      <div id="folder-assign" hidden>
+        <h3 data-i18n="admin.assignTitle"></h3>
+        <ul class="list" id="assignments"></ul>
+        <form id="form-assign">
+          <label for="assign-folder" data-i18n="admin.assignFolder"></label>
+          <div class="row">
+            <input id="assign-folder" type="url" class="ltr" required autocomplete="off" placeholder="https://drive.google.com/drive/folders/…">
+          </div>
+          <label for="assign-editor" data-i18n="admin.assignEditor"></label>
+          <div class="row">
+            <select id="assign-editor" required></select>
+            <button class="primary" type="submit" data-i18n="admin.add"></button>
+          </div>
+          <div class="msg" id="msg-assign"></div>
+        </form>
+      </div>
+
+      <h3 data-i18n="admin.guestTitle"></h3>
+      <label class="switch"><input type="checkbox" id="guest-name"> <span data-i18n="admin.guestName"></span></label>
+      <p class="muted" data-i18n="admin.guestHint"></p>
+      <div class="msg" id="msg-guest"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-tags">
+      <h2 id="h-tags" data-i18n="note.tags"></h2>
+      <ul class="list" id="tags"></ul>
+      <form id="form-tag">
+        <label for="tag-name" data-i18n="admin.newTag"></label>
+        <div class="row">
+          <input id="tag-name" type="text" required maxlength="40">
+          <select id="tag-color" data-i18n-attr="aria-label:admin.color"></select>
+          <button class="primary" type="submit" data-i18n="admin.add"></button>
+        </div>
+        <div class="msg" id="msg-tags"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-ai">
+      <h2 id="h-ai" data-i18n="admin.ai"></h2>
+      <label class="switch"><input type="checkbox" id="transcription"> <span data-i18n="admin.aiSwitch"></span></label>
+      <div class="row"><button type="button" id="ai-check" data-i18n="admin.aiCheck"></button></div>
+      <div class="msg" id="msg-ai"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-auto">
+      <h2 id="h-auto" data-i18n="admin.auto"></h2>
+      <label class="switch"><input type="checkbox" id="auto-delete"> <span data-i18n="admin.autoSwitch"></span></label>
+      <label for="auto-days" data-i18n="admin.autoOlder"></label>
+      <select id="auto-days">
+        <option value="30" data-i18n="admin.days30"></option>
+        <option value="60" data-i18n="admin.days60"></option>
+        <option value="90" data-i18n="admin.days90"></option>
+      </select>
+      <div class="msg" id="msg-auto"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-delete">
+      <h2 id="h-delete" data-i18n="admin.deleteTools"></h2>
+      <p class="muted" data-i18n="admin.deleteIntro"></p>
+      <label for="delete-days" data-i18n="admin.deleteOlder"></label>
+      <div class="row">
+        <select id="delete-days">
+          <option value="30" data-i18n="admin.period30"></option>
+          <option value="60" data-i18n="admin.period60"></option>
+          <option value="90" data-i18n="admin.period90"></option>
+        </select>
+        <button class="danger" type="button" id="delete-old" data-i18n="admin.deleteBtn"></button>
+      </div>
+      <div class="msg" id="msg-delete"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-usage">
+      <h2 id="h-usage" data-i18n="admin.usage"></h2>
+      <div class="stats" id="usage"><p class="loading" data-i18n="common.loading"></p></div>
+      <p class="muted" data-i18n="admin.quota"></p>
+      <div class="msg" id="msg-usage"></div>
+    </section>
+  </div>
+
+  <dialog id="confirm-delete" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" data-i18n="admin.confirmTitle"></h2>
+    <p id="confirm-text"></p>
+    <div class="row">
+      <button class="danger solid" type="button" id="confirm-yes" data-i18n="admin.confirmYes"></button>
+      <button type="button" id="confirm-no" data-i18n="common.cancel"></button>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

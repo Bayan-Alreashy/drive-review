@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.deploy.jsonc
+*.pem
+*service-account*.json
+*-key.json
+dist/
+coverage/

@@ -1,0 +1,157 @@
+/* Design tokens shared by the app, /admin and the privacy page (docs/design/DESIGN.md).
+   Light is the approved theme; dark is derived from the same palette (navy surfaces, peach accents).
+   Fonts are self-hosted (the CSP allows no other origin): IBM Plex Sans Arabic and IBM Plex Mono,
+   SIL Open Font License 1.1, see /fonts/OFL.txt. */
+
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/plex-arabic-arabic-400.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/plex-arabic-arabic-500.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/plex-arabic-arabic-600.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/plex-arabic-arabic-700.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/plex-arabic-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/plex-arabic-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/plex-arabic-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/plex-arabic-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/plex-mono-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212, U+2215; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/plex-mono-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2212, U+2215; }
+
+:root {
+  color-scheme: light dark;
+
+  /* palette */
+  --navy-900: #0f1e3d;
+  --navy-800: #16294f;
+  --navy-700: #1f3a6e;
+  --navy-100: #e6ecf7;
+  --navy-50: #f2f5fb;
+  --peach-300: #ffc6a6;
+  --peach-100: #ffeadd;
+  --peach-50: #fff6f0;
+
+  /* neutrals */
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --line: #e7eaf0;
+  --line-strong: #d5dae4;
+  --top: #e9eef8;                         /* header + top area */
+  --header-bg: rgb(233 238 248 / 0.82);
+  --t1: #0f1e3d;
+  --t2: #4a5672;
+  /* DESIGN.md says #8A93A8; that is 3.1:1 on white. Darkened to pass WCAG AA (4.5:1 on cards and the page). */
+  --t3: #687186;
+  --t-deco: #8a93a8;                      /* icons only (3:1 is enough for non-text) */
+
+  /* roles */
+  --primary: var(--navy-900);
+  --on-primary: #ffffff;
+  --primary-hover: var(--navy-800);
+  --primary-shadow: 0 6px 16px -8px rgb(15 30 61 / 0.6);
+  --secondary: var(--navy-50);
+  --on-secondary: var(--navy-800);
+  --secondary-hover: var(--navy-100);
+  --tertiary: var(--navy-800);            /* text-only buttons and links */
+  --selected: var(--navy-900);            /* selected tab, its count badge */
+  --on-selected: #ffffff;
+  --tc-bg: var(--navy-900);               /* timecode pill */
+  --tc-fg: #ffffff;
+  --soft: var(--navy-50);                 /* tag in a note, «علّمها منجزة», count badges */
+  --on-soft: var(--navy-800);
+  --chip-bg: #ffffff;
+  --chip-sel: var(--peach-100);
+  --reply-bg: var(--peach-50);
+  --pill-bg: #ffffff;                     /* pills on the top area */
+  --dot: var(--peach-300);                /* notification dot, active timeline point */
+  --ring-fill: var(--navy-700);
+  --ring-track: var(--navy-100);
+  --done-bg: #e3f4ec;
+  --done-fg: #1e7a52;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --on-danger: #ffffff;
+  --focus: var(--navy-700);
+  --hover: rgb(15 30 61 / 0.05);
+
+  /* avatar tints */
+  --av-a-bg: var(--peach-100);
+  --av-a-fg: var(--t2);
+  --av-b-bg: var(--navy-100);
+  --av-b-fg: var(--navy-700);
+  --av-c-bg: #e3f4ec;
+  --av-c-fg: #1e7a52;
+
+  /* type */
+  --font: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* spacing: one scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* shape */
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-player: 18px;
+  --r-top: 28px;
+  --r-full: 999px;
+  --shadow-card: 0 1px 2px rgb(15 30 61 / 0.04), 0 8px 24px -16px rgb(15 30 61 / 0.25);
+  --shadow-note: 0 1px 2px rgb(15 30 61 / 0.04), 0 6px 18px -14px rgb(15 30 61 / 0.3);
+  --shadow-pop: 0 2px 6px rgb(15 30 61 / 0.06), 0 18px 40px -16px rgb(15 30 61 / 0.35);
+  --tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1324;
+    --card: #142039;
+    --line: #233250;
+    --line-strong: #31436a;
+    --top: #111c33;
+    --header-bg: rgb(17 28 51 / 0.82);
+    --t1: #edf1f8;
+    --t2: #b9c3d8;
+    --t3: #95a0b8;
+    --t-deco: #7d89a3;
+
+    --primary: var(--peach-300);
+    --on-primary: var(--navy-900);
+    --primary-hover: #ffd5bd;
+    --primary-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.7);
+    --secondary: #1e2d4d;
+    --on-secondary: #e1e8f5;
+    --secondary-hover: #263962;
+    --tertiary: #d4def0;
+    --selected: var(--peach-300);
+    --on-selected: var(--navy-900);
+    --tc-bg: var(--peach-300);
+    --tc-fg: var(--navy-900);
+    --soft: #1c2a48;
+    --on-soft: #d4def0;
+    --chip-bg: #142039;
+    --chip-sel: rgb(255 198 166 / 0.2);
+    --reply-bg: rgb(255 198 166 / 0.08);
+    --pill-bg: #1c2a48;
+    --ring-fill: var(--peach-300);
+    --ring-track: #24355a;
+    --done-bg: rgb(70 190 130 / 0.16);
+    --done-fg: #8adbb2;
+    --danger: #ff8f85;
+    --danger-bg: rgb(255 120 105 / 0.14);
+    --on-danger: #2a0b08;
+    --focus: var(--peach-300);
+    --hover: rgb(255 255 255 / 0.06);
+
+    --av-a-bg: rgb(255 198 166 / 0.2);
+    --av-a-fg: #f1dccf;
+    --av-b-bg: #24355a;
+    --av-b-fg: #d4def0;
+    --av-c-bg: rgb(70 190 130 / 0.18);
+    --av-c-fg: #8adbb2;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -16px rgb(0 0 0 / 0.7);
+    --shadow-note: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -14px rgb(0 0 0 / 0.7);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.4), 0 18px 40px -16px rgb(0 0 0 / 0.8);
+  }
+}
